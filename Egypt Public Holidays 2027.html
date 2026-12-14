@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egypt public holidays 2027</title>
+<meta name="claude:search" content="An animated calendar of Egypt's official public holidays for 2027. Visitors scroll a timeline of holiday cards set against a Nile-blue and gold sunrise with pyramids, see a live countdown, separate days off for Christian employees, to the next holiday, and filter national, religious and Eid days. Works like a holiday planner or year-at-a-glance poster.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#0b1726);--ink:light-dark(#14202e,#f3ead8);--sub:light-dark(#5b6473,#a9b3c2);--nile:#0c3b5e;--gold:#d9a441;--coral:#e4572e;--card:light-dark(#fff,#12233a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{position:relative;min-height:88vh;background:linear-gradient(#08223a 0%,#0c3b5e 45%,#c9733a 78%,#f0b65a 100%);color:#fff;overflow:hidden;display:grid;place-items:center;text-align:center;padding:48px 16px 160px}
+.sun{position:absolute;left:50%;bottom:90px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(#ffe7a3,#f5b642 60%,transparent 70%);animation:rise 3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(180px);opacity:0}to{transform:none;opacity:1}}
+.stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.pyr{position:absolute;bottom:0;left:0;width:100%;height:200px}
+.hero .in{position:relative;z-index:2;max-width:760px;animation:fade 1.4s .4s both}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero small{font-size:15px;color:#ffe3a8;letter-spacing:.02em}
+.hero h1{font-size:clamp(40px,8vw,84px);margin:8px 0 12px}
+.hero h1 b{color:var(--gold);font-weight:400}
+.hero p{font-size:18px;color:#e9eef5;margin:0 auto 28px;max-width:560px}
+.cd{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;background:rgba(5,20,35,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 18px}
+.cd div{min-width:64px}.cd strong{display:block;font:800 32px/1 Cairo}.cd span{font-size:13px;color:#cfd8e3}
+.cd .nx{width:100%;font-size:15px;color:#ffe3a8;margin-bottom:6px}
+.boat{position:absolute;bottom:22px;left:-120px;z-index:3;animation:sail 26s linear infinite}
+@keyframes sail{to{left:110%}}
+</style>
+<header class="hero">
+<div class="stars" id="stars"></div><div class="sun"></div>
+<svg class="pyr" viewBox="0 0 1200 200" preserveAspectRatio="none"><polygon points="120,200 330,30 540,200" fill="#6b3d1e"/><polygon points="330,30 540,200 400,200" fill="#4e2a12"/><polygon points="470,200 620,80 770,200" fill="#7a4622"/><polygon points="620,80 770,200 670,200" fill="#55301a"/><polygon points="760,200 860,120 960,200" fill="#6b3d1e"/><rect y="170" width="1200" height="30" fill="#0c3b5e" opacity=".85"/></svg>
+<svg class="boat" width="100" height="60" viewBox="0 0 100 60"><path d="M50 4 L50 44 L84 44 Z" fill="#fff3d6"/><path d="M48 10 L48 44 L22 44 Z" fill="#f5dca8"/><path d="M10 46 H92 L80 56 H22 Z" fill="#3a2313"/></svg>
+<div class="in">
+<small>مصر · الإجازات الرسمية</small>
+<h1>Egypt's holidays <b>2027</b></h1>
+<p>Every official day off in one place, with a live countdown to the next one.</p>
+<div class="cd" id="cd"></div>
+</div>
+</header>
+
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:56px 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:-110px auto 0;position:relative;z-index:5;max-width:1100px;padding:0 16px}
+.stats div{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.stats strong{display:block;font:800 36px/1 Cairo;color:var(--nile)}
+:root:not([data-theme=light]) .stats strong{color:light-dark(var(--nile),var(--gold))}
+.stats span{color:var(--sub);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.tabs button{font:600 15px Cairo;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;transition:.25s}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#14202e}
+.tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.lead{color:var(--sub);margin:0 0 24px}
+.tl{position:relative;padding-inline-start:28px}
+.tl::before{content:"";position:absolute;inset-inline-start:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--nile))}
+.m{font:800 14px Cairo;color:var(--coral);margin:26px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.c{position:relative;display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(0,0,0,.07);opacity:0;transform:translateX(-30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.c.v{opacity:1;transform:none}.c:hover{box-shadow:0 10px 30px rgba(0,0,0,.15);transform:translateY(-3px)}
+.c::before{content:"";position:absolute;inset-inline-start:-26px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.c.next::before{background:var(--coral);border-color:var(--coral);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(228,87,46,0)}0%{box-shadow:0 0 0 0 rgba(228,87,46,.5)}}
+.d{text-align:center;border-radius:12px;padding:8px 4px;color:#fff;background:var(--nile)}
+.d b{display:block;font:800 30px/1 Cairo}.d span{font-size:13px}
+.rel .d{background:linear-gradient(135deg,#1f6f5c,#0f4c3f)}.eid .d{background:linear-gradient(135deg,var(--gold),#b37a1c);color:#1c1406}
+.c h3{font-size:21px}.c .ar{font-size:15px;color:var(--sub)}
+.c p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:light-dark(#f1e6cf,#24364f);margin-top:6px}
+.chr .d{background:linear-gradient(135deg,#7a2e4a,#4f1a30)}.tag.c{background:#7a2e4a;color:#fff}
+.tag.e{background:var(--coral);color:#fff}
+.note{margin-top:36px;border-inline-start:4px solid var(--gold);background:var(--card);border-radius:12px;padding:18px 20px;font-size:15px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 16px 50px}
+</style>
+<section class="stats" id="stats"></section>
+<main class="wrap">
+<h2>The year, day by day</h2>
+<p class="lead">Islamic holidays follow the moon, so their dates are estimates until Egypt's official announcement.</p>
+<div class="tabs" role="group" aria-label="Filter">
+<button data-f="all" aria-pressed="true">All</button><button data-f="nat" aria-pressed="false">National</button><button data-f="rel" aria-pressed="false">Religious</button><button data-f="eid" aria-pressed="false">Eids</button><button data-f="chr" aria-pressed="false">Christians only</button></div>
+<div class="tl" id="tl"></div>
+<div class="note"><strong>Good to know.</strong> Egypt's cabinet often moves mid-week national holidays to the nearest Thursday or Sunday to create long weekends; that decision is announced shortly before each holiday. Days tagged "Christian employees only" are granted to Christian staff by ministerial decree; Coptic Christmas (7 January) is a holiday for everyone. Private-sector days off can differ from the government sector.</div>
+</main>
+<footer>Dates compiled December 2026 from published 2027 holiday calendars. Confirm against the official cabinet decree before final planning.</footer>
+
+<script>{
+const H=[
+["2027-01-07",1,"Coptic Christmas","عيد الميلاد المجيد","rel","Celebrated by Egypt's Coptic Orthodox Church.",0],
+["2027-01-19",1,"Epiphany (Ghetas)","عيد الغطاس","chr","Baptism of Christ in the Coptic calendar.",0],
+["2027-01-25",1,"Revolution Day & Police Day","عيد الثورة وعيد الشرطة","nat","Marks the 2011 revolution and honours the police.",0],
+["2027-03-09",4,"Eid al-Fitr","عيد الفطر","eid","End of Ramadan. Usually a 3–4 day break.",1],
+["2027-04-25",1,"Sinai Liberation Day","عيد تحرير سيناء","nat","Final Israeli withdrawal from Sinai, 1982.",0],
+["2027-04-25",1,"Palm Sunday","أحد السعف","chr","Start of Holy Week. Falls on Sinai Liberation Day this year.",0],
+["2027-04-29",1,"Maundy Thursday","خميس العهد","chr","Commemorates the Last Supper.",0],
+["2027-05-01",1,"Labour Day","عيد العمال","nat","International Workers' Day.",0],
+["2027-05-02",1,"Coptic Easter","عيد القيامة المجيد","chr","The main Coptic feast of the year.",0],
+["2027-05-03",1,"Sham El-Nessim","شم النسيم","nat","Spring festival dating to ancient Egypt.",0],
+["2027-05-15",1,"Arafat Day","وقفة عرفات","rel","The day before Eid al-Adha.",1],
+["2027-05-16",4,"Eid al-Adha","عيد الأضحى","eid","Feast of the Sacrifice. Usually a 4 day break.",1],
+["2027-06-06",1,"Islamic New Year","رأس السنة الهجرية","rel","1 Muharram 1449.",1],
+["2027-06-30",1,"June 30 Revolution","ذكرى ثورة 30 يونيو","nat","Anniversary of the 2013 uprising.",0],
+["2027-07-23",1,"Revolution Day","عيد ثورة 23 يوليو","nat","Anniversary of the 1952 revolution.",0],
+["2027-08-15",1,"Prophet's Birthday","المولد النبوي الشريف","rel","Mawlid al-Nabi.",1],
+["2027-09-12",1,"Coptic New Year (Nayrouz)","عيد النيروز","chr","First day of the Coptic year 1744.",0],
+["2027-10-06",1,"Armed Forces Day","عيد القوات المسلحة","nat","Commemorates the October 1973 war.",0]];
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ML=["January","February","March","April","May","June","July","August","September","October","November","December"],W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const P=s=>{const[a,b,c]=s.split("-");return new Date(a,b-1,c)};
+const now=new Date(),nxt=H.filter(h=>h[4]!="chr").find(h=>P(h[0])>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))||H[0];
+const days=H.filter(h=>h[4]!="chr").reduce((a,h)=>a+h[1],0);
+document.getElementById("stats").innerHTML=[[H.filter(h=>h[4]!="chr").length,"official holidays for everyone"],[H.filter(h=>h[4]=="chr").length,"extra days for Christians"],[days,"days off, approx."],[2,"long Eid breaks"],["May","busiest month"]].map(s=>`<div><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join("");
+const tl=document.getElementById("tl");
+function draw(f){let last=-1;tl.innerHTML=H.filter(h=>f=="all"||h[4]==f||(f=="rel"&&h[4]=="eid")).map(h=>{const d=P(h[0]),m=d.getMonth();let o="";if(m!=last){o=`<div class="m">${ML[m]}</div>`;last=m}
+const end=new Date(d);end.setDate(d.getDate()+h[1]-1);
+const span=h[1]>1?` · ${W[d.getDay()]}–${W[end.getDay()]} ${d.getDate()}–${end.getDate()} ${M[m]}`:` · ${W[d.getDay()]}`;
+return o+`<article class="c ${h[4]}${h===nxt?" next":""}"><div class="d"><b>${d.getDate()}</b><span>${M[m]}</span></div><div><h3>${h[2]}</h3><div class="ar" dir="rtl">${h[3]}</div><p>${h[5]}${span}</p>${h[4]=='chr'?'<span class="tag c">Christian employees only</span> ':''}${h[6]?'<span class="tag e">Estimated · moon sighting</span>':''}${h===nxt?' <span class="tag">Next up</span>':''}</div></article>`}).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");io.unobserve(e.target)}}),{threshold:.15});
+tl.querySelectorAll(".c").forEach((c,i)=>{c.style.transitionDelay=(i%4)*80+"ms";io.observe(c)})}
+draw("all");
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.f)});
+const cd=document.getElementById("cd");
+function tick(){let t=Math.max(0,P(nxt[0])-new Date());const u=[[864e5,"days"],[36e5,"hours"],[6e4,"minutes"],[1e3,"seconds"]].map(([ms,l])=>{const v=Math.floor(t/ms);t-=v*ms;return`<div><strong>${v}</strong><span>${l}</span></div>`}).join("");cd.innerHTML=`<div class="nx">Next: ${nxt[2]} · ${P(nxt[0]).getDate()} ${M[P(nxt[0]).getMonth()]}</div>`+u}
+tick();setInterval(tick,1000);
+const st=document.getElementById("stars");st.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*55}%;animation-delay:${Math.random()*3}s"></i>`).join("");
+}</script>
+</body></html>
