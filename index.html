@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Public holidays 2027 · Egypt & KSA · Talent 360</title>
-<meta name="claude:search" content="An animated, bilingual calendar of 2027 public holidays for Egypt and Saudi Arabia by Talent 360. Visitors switch country and language (English or Arabic), see a live countdown to the next holiday over a sunset scene with pyramids or desert dunes, and filter national and religious days on a scrolling timeline. Works like a holiday planner or year-at-a-glance poster.">
+<meta name="claude:search" content="An animated, bilingual calendar of 2027 public holidays for Egypt and Saudi Arabia by Talent 360. Visitors switch country and language (English or Arabic), see a live countdown to the next holiday over a sunset scene with pyramids or desert dunes, and filter national and religious days on a scrolling timeline or browse a month-by-month calendar grid. Works like a holiday planner or year-at-a-glance poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -84,13 +84,34 @@ h2{font-size:clamp(28px,5vw,42px);margin-bottom:8px}.lead{color:var(--sub);margi
 .c h3{font-size:21px}.c .al{font-size:15px;color:var(--sub)}.c p{margin:4px 0 0;font-size:14px;color:var(--sub)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:light-dark(#f1e6cf,#24364f);margin-top:6px;margin-inline-end:6px}
 .tag.e{background:light-dark(#e9f9f6,#103a3a);color:light-dark(#0f7a63,#7fe8d6);border:1px solid var(--teal)}.tag.c{background:#2c3a7a;color:#fff}
+.seg2{display:inline-flex;background:light-dark(#efe6d3,#1b2d47);border-radius:99px;padding:4px;margin:0 0 18px}
+.seg2 button{font:600 15px Cairo,sans-serif;min-height:42px;padding:0 20px;border:0;border-radius:99px;background:transparent;color:var(--ink);cursor:pointer;transition:.3s}
+.seg2 button[aria-pressed=true]{background:var(--nile);color:#fff}
+.cal{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 8px 28px rgba(0,0,0,.08);animation:fade .5s both}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.ch h3{font-size:26px}
+.nav{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--ink);font-size:24px;cursor:pointer}.nav:disabled{opacity:.3;cursor:default}
+[dir=rtl] .nav{transform:scaleX(-1)}
+.gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.gr .wd{text-align:center;font-size:13px;font-weight:600;color:var(--sub);padding:4px 0}
+.dy{min-height:92px;border-radius:12px;padding:6px 7px;background:light-dark(#f7f2e7,#0f1d31);font-size:12px;line-height:1.3;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.dy b{display:block;font-size:15px;margin-bottom:3px}.dy.we{background:light-dark(#ece3d0,#0a1626)}.dy.x{background:transparent}
+.dy.today b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff}
+.dy.nat{background:var(--nile);color:#fff}.dy.rel{background:#1f6f5c;color:#fff}.dy.eid{background:linear-gradient(135deg,var(--gold),#b37a1c);color:#1c1406}.dy.chr{background:#2c3a7a;color:#fff}
+.dy.est{outline:2px dashed var(--teal);outline-offset:-3px}
+.dd{min-height:24px;margin-top:12px;font-weight:600;font-size:15px}.dy.h{cursor:pointer}
+.lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--sub)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+@media(max-width:600px){.dy{min-height:58px;font-size:0;padding:5px}.dy b{font-size:14px}.dy.h::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-top:4px}.cal{padding:12px 8px}.gr{gap:4px}}
 .note{margin-top:36px;border-inline-start:4px solid var(--gold);background:var(--card);border-radius:12px;padding:18px 20px;font-size:15px}
 footer{text-align:center;color:var(--sub);font-size:13px;padding:20px 16px 50px}
 </style>
 <section class="stats" id="stats"></section>
 <main class="wrap"><h2 id="h2"></h2><p class="lead" id="lead"></p>
+<div class="vw seg2" role="group" id="vw"><button data-v="tl" aria-pressed="true"></button><button data-v="cal" aria-pressed="false"></button></div>
 <div class="tabs" role="group" id="tabs"><button data-f="all" aria-pressed="true"></button><button data-f="nat" aria-pressed="false"></button><button data-f="rel" aria-pressed="false"></button></div>
-<div class="tl" id="tl"></div><div class="note" id="note"></div></main>
+<div class="tl" id="tl"></div>
+<div class="cal" id="cal" hidden><div class="ch"><button class="nav" id="pv" aria-label="Previous month">‹</button><h3 id="mt"></h3><button class="nav" id="nx" aria-label="Next month">›</button></div>
+<div class="gr" id="gr"></div><div class="dd" id="dd"></div><div class="lg" id="lg"></div></div><div class="note" id="note"></div></main>
 <footer id="foot"></footer>
 <script>{
 const D={eg:[
@@ -116,17 +137,17 @@ sa:[
 ["2027-03-09",4,"eid",1,["Eid al-Fitr","Four paid days off under the Labour Law."],["عيد الفطر","4 أيام إجازة مدفوعة وفق نظام العمل."]],
 ["2027-05-15",4,"eid",1,["Arafat Day & Eid al-Adha","Four paid days off starting on Arafat Day."],["يوم عرفة وعيد الأضحى","4 أيام إجازة مدفوعة تبدأ من يوم عرفة."]],
 ["2027-09-23",1,"nat",0,["Saudi National Day","Unification of the Kingdom, 1932."],["اليوم الوطني السعودي","ذكرى توحيد المملكة عام 1932."]]]};
-const T={en:{eg:"Egypt",sa:"KSA",kE:"Talent 360 holiday calendar",kS:"Talent 360 holiday calendar",tE:"Egypt public holidays <b>2027</b>",tS:"Saudi Arabia public holidays <b>2027</b>",lede:"Every official day off in one place, with a live countdown to the next one.",next:"Next",u:["days","hours","minutes","seconds"],h2:"The year, day by day",lead:"Islamic holidays follow the moon, so their dates are estimates until the official announcement.",f:["All","National","Religious"],est:"Estimated · moon sighting",chr:"For Christian employees",up:"Next up",
+const T={en:{eg:"Egypt",sa:"KSA",kE:"Talent 360 holiday calendar",kS:"Talent 360 holiday calendar",tE:"Egypt public holidays <b>2027</b>",tS:"Saudi Arabia public holidays <b>2027</b>",lede:"Every official day off in one place, with a live countdown to the next one.",next:"Next",u:["days","hours","minutes","seconds"],vw:["Timeline","Calendar"],wk:["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],lg:["National","Religious","Eid","Christian employees","Weekend","Estimated date"],h2:"The year, day by day",lead:"Islamic holidays follow the moon, so their dates are estimates until the official announcement.",f:["All","National","Religious"],est:"Estimated · moon sighting",chr:"For Christian employees",up:"Next up",
 st:{eg:[["official holidays"],["days off across the year"],["longest break, Eid al-Adha"],["off between late April and mid-May, the season to plan around"]],sa:[["official holidays"],["days off across the year"],["for each Eid, per the Labour Law"],["fixed national days: Founding Day and National Day"]]},
 note:{eg:"<strong>Good to know.</strong> Egypt's cabinet often moves mid-week national holidays to the nearest Thursday or Sunday to create long weekends; that decision is announced shortly before each holiday. Days tagged \"For Christian employees\" are granted to Christian staff by ministerial decree; Coptic Christmas (7 January) is a holiday for everyone. Private-sector days off can differ from the government sector.",sa:"<strong>Good to know.</strong> Founding Day (22 February) and National Day (23 September) are fixed every year. Eid dates follow the Umm al-Qura calendar and moon sighting, and are confirmed by the Ministry of Human Resources shortly before each Eid. Government sector Eid breaks are usually longer than the private sector's."},
 foot:"Prepared by Talent 360 · People Management Solutions. Dates compiled December 2026; confirm against official announcements before final planning.",dg:"days",
 M:["January","February","March","April","May","June","July","August","September","October","November","December"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],W:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]},
-ar:{eg:"مصر",sa:"السعودية",kE:"تقويم الإجازات من Talent 360",kS:"تقويم الإجازات من Talent 360",tE:"الإجازات الرسمية في مصر <b>2027</b>",tS:"الإجازات الرسمية في السعودية <b>2027</b>",lede:"كل الإجازات الرسمية في مكان واحد، مع عدّ تنازلي مباشر لأقرب إجازة.",next:"الإجازة القادمة",u:["يوم","ساعة","دقيقة","ثانية"],h2:"السنة يومًا بيوم",lead:"مواعيد الأعياد الإسلامية تعتمد على رؤية الهلال، لذلك هي تقديرية حتى الإعلان الرسمي.",f:["الكل","وطنية","دينية"],est:"تقديري · حسب رؤية الهلال",chr:"للموظفين المسيحيين",up:"القادمة",
+ar:{eg:"مصر",sa:"السعودية",kE:"تقويم الإجازات من Talent 360",kS:"تقويم الإجازات من Talent 360",tE:"الإجازات الرسمية في مصر <b>2027</b>",tS:"الإجازات الرسمية في السعودية <b>2027</b>",lede:"كل الإجازات الرسمية في مكان واحد، مع عدّ تنازلي مباشر لأقرب إجازة.",next:"الإجازة القادمة",u:["يوم","ساعة","دقيقة","ثانية"],vw:["الخط الزمني","التقويم"],wk:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],lg:["وطنية","دينية","عيد","للموظفين المسيحيين","عطلة نهاية الأسبوع","موعد تقديري"],h2:"السنة يومًا بيوم",lead:"مواعيد الأعياد الإسلامية تعتمد على رؤية الهلال، لذلك هي تقديرية حتى الإعلان الرسمي.",f:["الكل","وطنية","دينية"],est:"تقديري · حسب رؤية الهلال",chr:"للموظفين المسيحيين",up:"القادمة",
 st:{eg:[["إجازة رسمية"],["يوم إجازة خلال السنة"],["أطول إجازة، عيد الأضحى"],["إجازة بين أواخر أبريل ومنتصف مايو، أهم فترة للتخطيط"]],sa:[["إجازات رسمية"],["يوم إجازة خلال السنة"],["لكل عيد وفق نظام العمل"],["مناسبتان وطنيتان ثابتتان: يوم التأسيس واليوم الوطني"]]},
 note:{eg:"<strong>معلومة مهمة.</strong> كثيرًا ما يقرر مجلس الوزراء نقل الإجازات الوطنية التي تأتي في منتصف الأسبوع إلى الخميس أو الأحد، ويُعلن ذلك قبل الإجازة بفترة قصيرة. الأيام المميزة بعلامة \"للموظفين المسيحيين\" تُمنح لهم بقرار وزاري، أما عيد الميلاد المجيد (7 يناير) فإجازة للجميع. قد تختلف إجازات القطاع الخاص عن القطاع الحكومي.",sa:"<strong>معلومة مهمة.</strong> يوم التأسيس (22 فبراير) واليوم الوطني (23 سبتمبر) موعدهما ثابت كل عام. مواعيد العيدين تتبع تقويم أم القرى ورؤية الهلال، وتعلنها وزارة الموارد البشرية قبل كل عيد. إجازات العيد في القطاع الحكومي عادة أطول من القطاع الخاص."},
 foot:"إعداد Talent 360 · حلول إدارة الأفراد. تم جمع المواعيد في ديسمبر 2026، ويُرجى مراجعتها مع الإعلانات الرسمية قبل التخطيط النهائي.",dg:"أيام",
 M:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],m:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],W:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]}};
-let S={c:"eg",l:"en",f:"all"};
+let S={c:"eg",l:"en",f:"all",v:"tl",m:null};
 try{const h=location.hash.slice(1);if(h=="ksa")S.c="sa";const l=localStorage.getItem("hl");if(l)S.l=l}catch(e){}
 if(location.hash=="#ar"){S.l="ar"}
 const $=i=>document.getElementById(i),P=s=>{const[a,b,c]=s.split("-");return new Date(a,b-1,c)};
@@ -140,6 +161,7 @@ $("lEg").textContent=t.eg;$("lSa").textContent=t.sa;
 $("hero").className="hero "+S.c;$("sEg").classList.toggle("off",S.c!="eg");$("sSa").classList.toggle("off",S.c!="sa");
 $("kick").textContent=S.c=="eg"?t.kE:t.kS;$("ttl").innerHTML=S.c=="eg"?t.tE:t.tS;$("lede").textContent=t.lede;
 $("h2").textContent=t.h2;$("lead").textContent=t.lead;$("note").innerHTML=t.note[S.c];$("foot").textContent=t.foot;
+document.querySelectorAll("#vw button").forEach((b,i)=>{b.textContent=t.vw[i];b.setAttribute("aria-pressed",b.dataset.v==S.v)});$("tl").hidden=S.v!="tl";$("cal").hidden=S.v!="cal";$("tabs").hidden=S.v!="tl";
 document.querySelectorAll("#tabs button").forEach((b,i)=>{b.textContent=t.f[i];b.setAttribute("aria-pressed",b.dataset.f==S.f)});
 const today=new Date(new Date().toDateString());nxt=H.filter(off).find(h=>P(h[0])>=today)||H.filter(off)[0];
 const O=H.filter(off),days=O.reduce((a,h)=>a+h[1],0);
@@ -149,11 +171,24 @@ let last=-1;$("tl").innerHTML=H.filter(h=>S.f=="all"||(S.f=="nat"&&h[2]=="nat")|
 const e=new Date(d);e.setDate(d.getDate()+h[1]-1);const sp=h[1]>1?` · ${t.W[d.getDay()]} – ${t.W[e.getDay()]}، ${d.getDate()}–${e.getDate()} ${t.m[m]}`.replace("،",ar?"،":","):` · ${t.W[d.getDay()]}`;
 return o+`<article class="c ${h[2]}${h===nxt?" next":""}"><div class="d"><b>${d.getDate()}</b><span>${t.m[m]}</span></div><div><h3>${n[0]}</h3><div class="al" dir="${ar?"ltr":"rtl"}">${al}</div><p>${n[1]}${sp}</p>${h[2]=="chr"?`<span class="tag c">${t.chr}</span>`:""}${h[3]?`<span class="tag e">${t.est}</span>`:""}${h===nxt?`<span class="tag">${t.up}</span>`:""}</div></article>`}).join("");
 if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("v");io.unobserve(x.target)}}),{threshold:.12});
-$("tl").querySelectorAll(".c").forEach((c,i)=>{c.style.transitionDelay=(i%4)*70+"ms";io.observe(c)});tick()}
+$("tl").querySelectorAll(".c").forEach((c,i)=>{c.style.transitionDelay=(i%4)*70+"ms";io.observe(c)});if(S.m==null)S.m=P(nxt[0]).getMonth();cal();tick()}
+function cal(){const t=T[S.l],H=D[S.c],ar=S.l=="ar",y=2027,m=S.m,map={};
+H.forEach(h=>{for(let i=0;i<h[1];i++){const d=P(h[0]);d.setDate(d.getDate()+i);if(d.getMonth()==m){const k=d.getDate();(map[k]=map[k]||[]).push(h)}}});
+$("mt").textContent=t.M[m]+" "+y;$("pv").disabled=m==0;$("nx").disabled=m==11;
+const first=(new Date(y,m,1).getDay()+1)%7,n=new Date(y,m+1,0).getDate(),td=new Date();let c=t.wk.map(w=>`<div class="wd">${ar?w:w}</div>`).join("");
+for(let i=0;i<first;i++)c+='<div class="dy x"></div>';
+for(let d=1;d<=n;d++){const wd=new Date(y,m,d).getDay(),hs=map[d]||[],top=hs.find(h=>h[2]!="chr")||hs[0];
+const cls=["dy",(wd==5||wd==6)?"we":"",top?"h "+top[2]:"",hs.some(h=>h[3])?"est":"",(td.getFullYear()==y&&td.getMonth()==m&&td.getDate()==d)?"today":""].join(" ");
+c+=`<div class="${cls}" style="animation-delay:${d*12}ms" title="${hs.map(h=>(ar?h[5]:h[4])[0]).join(" · ")}"><b>${d}</b>${hs.map(h=>(ar?h[5]:h[4])[0]).join("<br>")}</div>`}
+$("gr").innerHTML=c;$("dd").textContent="";$("gr").querySelectorAll(".dy.h").forEach(e=>e.onclick=()=>{$("dd").textContent=e.querySelector("b").textContent+" "+t.M[m]+" · "+e.title});
+const lc=S.c=="eg"?["nat","rel","eid","chr","we","est"]:["nat","eid","we","est"],col={nat:"var(--nile)",rel:"#1f6f5c",eid:"var(--gold)",chr:"#2c3a7a",we:"light-dark(#ece3d0,#0a1626)",est:"transparent;outline:2px dashed var(--teal)"},ix={nat:0,rel:1,eid:2,chr:3,we:4,est:5};
+$("lg").innerHTML=lc.map(k=>`<span><i style="background:${col[k]}"></i>${t.lg[ix[k]]}</span>`).join("")}
 function tick(){const t=T[S.l];let r=Math.max(0,P(nxt[0])-new Date());const n=S.l=="ar"?nxt[5][0]:nxt[4][0],d=P(nxt[0]);
 $("cd").innerHTML=`<div class="nx">${t.next}: ${n} · ${d.getDate()} ${t.m[d.getMonth()]}</div>`+[864e5,36e5,6e4,1e3].map((ms,i)=>{const x=Math.floor(r/ms);r-=x*ms;return`<div><strong>${x}</strong><span>${t.u[i]}</span></div>`}).join("")}
-document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.c=b.dataset.c;S.f="all";try{history.replaceState(null,"",S.c=="sa"?"#ksa":"#egypt")}catch(e){}render()});
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.c=b.dataset.c;S.f="all";S.m=null;try{history.replaceState(null,"",S.c=="sa"?"#ksa":"#egypt")}catch(e){}render()});
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.l=b.dataset.l;try{localStorage.setItem("hl",S.l)}catch(e){}render()});
+document.querySelectorAll("#vw button").forEach(b=>b.onclick=()=>{S.v=b.dataset.v;render()});
+$("pv").onclick=()=>{if(S.m>0){S.m--;cal()}};$("nx").onclick=()=>{if(S.m<11){S.m++;cal()}};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{S.f=b.dataset.f;render()});
 $("stars").innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*55}%;animation-delay:${Math.random()*3}s"></i>`).join("");
 render();setInterval(tick,1000);
